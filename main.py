@@ -3,8 +3,8 @@ M={'happy':'yay glad','sad':'hug sorry','tired':'nap rest','anxious':'calm safe'
 W=re.compile(r'[^\W_]+').findall
 def n(s):return[w for w in W(s)if w!='I'and w[0].isupper()]
 a=sys.argv[1:]
-d=a[0]if a else'/input'
-o=a[1]if len(a)>1 else'/output'
+d=a[0]if a else os.environ.get('MAKEFUN_INPUT_DIR')or'/input'
+o=a[1]if len(a)>1 else os.environ.get('MAKEFUN_OUTPUT_DIR')or'/output'
 try:f=sorted(x for x in os.listdir(d)if x.endswith('.in'))
 except:f=[]
 if f:
